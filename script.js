@@ -186,7 +186,7 @@
 
   if (copyButton) {
     copyButton.addEventListener("click", function () {
-      var account = "901108162197";
+      var account = "006128567942";
       var done = function () {
         copyNote.textContent = "Nomor rekening tersalin.";
         setTimeout(function () {
