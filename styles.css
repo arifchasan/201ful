@@ -2452,7 +2452,8 @@ textarea {
   text-align: center;
 }
 .qris-figure {
-  width: 170px;
+  display: block;
+  width: min(320px, 100%);
   margin: 10px auto;
   padding: 8px;
   background: #ffffff;
@@ -2460,12 +2461,25 @@ textarea {
   border-radius: 14px;
   box-shadow: 3px 3px 0 var(--ink);
 }
+.qris-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
 .qris-caption {
   font-size: 0.84rem;
   color: var(--ink-soft);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   max-width: 34ch;
   margin-inline: auto;
+}
+.qris-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  margin: 0;
 }
 
 @media (min-width: 960px) {
