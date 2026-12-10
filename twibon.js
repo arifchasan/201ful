@@ -830,6 +830,7 @@
   var camActions = document.getElementById("twb-cam-actions");
   var dlBtn = document.getElementById("twb-download");
   var shareBtn = document.getElementById("twb-share");
+  var blankBtn = document.getElementById("twb-download-blank");
   var framesEl = document.getElementById("twb-frames");
 
   function setStatus(msg, ok) {
@@ -889,7 +890,10 @@
     rr(c, p.x, p.y, p.w, p.h, p.r);
     c.clip();
     var src = opts.src;
-    if (src) {
+    if (opts.blank) {
+      // "mentahan": leave the photo slot transparent
+      c.clearRect(-frame.w, -frame.h, frame.w * 3, frame.h * 3);
+    } else if (src) {
       var sw = opts.sw, sh = opts.sh;
       var r = coverRect(p, sw, sh, opts.zoom || 1, opts.ox || 0, opts.oy || 0);
       if (opts.mirror) {
@@ -1241,6 +1245,32 @@
       setStatus("Tersimpan! Jangan lupa tag @201ful saat membagikan.", true);
       if (window.dataLayer) window.dataLayer.push({ event: "twibon_download", frame: state.frame.id });
     });
+  });
+
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  /* Frame mentahan: PNG transparan di area foto, tanpa perlu foto. */
+  blankBtn.addEventListener("click", function () {
+    var f = state.frame;
+    var c = document.createElement("canvas");
+    c.width = f.w;
+    c.height = f.h;
+    paint(c.getContext("2d"), f, { name: state.name, blank: true });
+    c.toBlob(function (blob) {
+      if (!blob) { setStatus("Gagal membuat frame. Coba lagi."); return; }
+      saveBlob(blob, "frame-wowday-" + f.id + ".png");
+      setStatus("Frame kosong tersimpan (PNG transparan). Tempel fotomu di bawahnya di Canva/CapCut/Twibbonize.", true);
+      if (window.dataLayer) window.dataLayer.push({ event: "twibon_download_blank", frame: f.id });
+    }, "image/png");
   });
 
   var canShareFiles = false;

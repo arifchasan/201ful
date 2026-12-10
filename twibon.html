@@ -127,6 +127,8 @@
   .twb-toggle { display: flex; align-items: center; gap: 8px; font: 500 .9rem var(--font-body); margin-top: 10px; }
   .twb-toggle input { width: 18px; height: 18px; accent-color: var(--ink); }
 
+  .twb-blank { display: grid; justify-items: start; gap: 6px; margin-top: 14px; }
+  .twb-blank small { color: var(--ink-soft); font-size: .82rem; }
   .twb-note {
     background: var(--sun-soft); border: 2px dashed var(--sun); border-radius: 16px;
     padding: 14px 16px; font-size: .9rem; color: var(--ink);
@@ -228,6 +230,10 @@
         <div class="twb-actions">
           <button class="btn btn--coral" type="button" id="twb-download" disabled>Unduh Foto</button>
           <button class="btn btn--light" type="button" id="twb-share" hidden disabled>Bagikan</button>
+        </div>
+        <div class="twb-blank">
+          <button class="btn btn--light btn--sm" type="button" id="twb-download-blank">Unduh Frame Kosong (PNG)</button>
+          <small>Tanpa foto: area foto transparan, siap dipakai di Canva, CapCut, atau Twibbonize.</small>
         </div>
       </div>
 
